@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -11,6 +11,35 @@ const categories = ['All', 'Web', 'Desktop', 'Android', 'iOS'];
 const projects = [
   {
     id: 1,
+    title: 'Vivekanandayogakendram',
+    category: 'Web',
+    tags: ['Online Programs', 'E-Commerce', 'Workshops', 'Yoga', 'Wix Studio'],
+    description:
+      'A full-featured yoga website for Vivekananda Yoga Kendram offering online program sales, an e-commerce store, workshop registrations, and a rich content experience for yoga practitioners and seekers.',
+    year: '2026',
+    image: '/vyk-website.png',
+    imageWidth: 1892,
+    imageHeight: 962,
+    link: 'https://www.vivekanandayogakendram.in/',
+  },
+  {
+    id: 2,
+    title: 'AMMAS',
+    category: 'Web',
+    tags: ['Product Website', 'Food & Spices', 'Kitchen Essentials', 'Brand Showcase'],
+    description:
+      'A product showcase website for AMMAS, bringing together everyday home-cooking essentials — from authentic spices and traditional flours to pure coconut oil. Designed to highlight heritage flavours passed down through generations and make exploring their range of kitchen staples effortless for families.',
+    year: '2026',
+    image: '/ammas_1.png',
+    imageWidth: 1916,
+    imageHeight: 965,
+    extraImage: '/ammas_2.png',
+    extraImageWidth: 1912,
+    extraImageHeight: 965,
+    link: '',
+  },
+  {
+    id: 3,
     title: 'Medrec-Q Dictate',
     category: 'Android',
     tags: ['Flutter', 'Hive', 'API Integration', 'Playstore'],
@@ -23,7 +52,7 @@ const projects = [
     link: 'https://play.google.com/store/apps/details?id=app.medrec_q.dictate',
   },
   {
-    id: 2,
+    id: 4,
     title: 'Medrec-Q Dictate iOS',
     category: 'iOS',
     tags: ['Flutter', 'Hive', 'API Integration', 'Appstore'],
@@ -36,7 +65,7 @@ const projects = [
     link: 'https://apps.apple.com/us/app/medrec-q-dictate/id6759154532',
   },
   {
-    id: 3,
+    id: 5,
     title: 'Medrec-Q Desktop Dictation',
     category: 'Desktop',
     tags: ['Electron.js', 'Floating Recorder', 'Medical Dictation', 'Cross-Platform'],
@@ -49,7 +78,7 @@ const projects = [
     link: '',
   },
   {
-    id: 4,
+    id: 6,
     title: 'Medrec-Q Mini',
     category: 'Desktop',
     tags: ['AI Reporting', 'Realtime AI', 'Vision OCR', 'Structured Reports', 'Floating Desktop App'],
@@ -65,20 +94,7 @@ const projects = [
     link: '',
   },
   {
-    id: 5,
-    title: 'Vivekanandayogakendram',
-    category: 'Web',
-    tags: ['Online Programs', 'E-Commerce', 'Workshops', 'Yoga', 'Wix Studio'],
-    description:
-      'A full-featured yoga website for Vivekananda Yoga Kendram offering online program sales, an e-commerce store, workshop registrations, and a rich content experience for yoga practitioners and seekers.',
-    year: '2025',
-    image: '/vyk-website.png',
-    imageWidth: 1920,
-    imageHeight: 1080,
-    link: 'https://www.vivekanandayogakendram.in/',
-  },
-  {
-    id: 6,
+    id: 7,
     title: 'DMS',
     category: 'Web',
     tags: ['React.js', 'Node.js', 'AssemblyAI', 'Footpedal Support', 'Role-Based Access'],
@@ -92,12 +108,21 @@ const projects = [
   },
 ];
 
+type LightboxImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
 function ImageCarousel({
   images,
   title,
+  onImageClick,
 }: {
   images: { src: string; width: number; height: number }[];
   title: string;
+  onImageClick?: (index: number) => void;
 }) {
   const [current, setCurrent] = useState(0);
   const prev = () => setCurrent((c) => (c - 1 + images.length) % images.length);
@@ -113,6 +138,17 @@ function ImageCarousel({
           exit={{ opacity: 0, x: -40 }}
           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           className="carousel-slide"
+          onClick={() => onImageClick?.(current)}
+          role="button"
+          tabIndex={0}
+          aria-label={`View ${title} image ${current + 1} in full size`}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onImageClick?.(current);
+            }
+          }}
+          style={{ cursor: 'zoom-in' }}
         >
           <Image
             src={images[current].src}
@@ -127,6 +163,7 @@ function ImageCarousel({
 
       {/* Nav arrows */}
       <button
+        type="button"
         onClick={prev}
         className="carousel-btn carousel-btn-left"
         aria-label="Previous image"
@@ -134,6 +171,7 @@ function ImageCarousel({
         <ChevronLeft size={18} />
       </button>
       <button
+        type="button"
         onClick={next}
         className="carousel-btn carousel-btn-right"
         aria-label="Next image"
@@ -146,6 +184,7 @@ function ImageCarousel({
         {images.map((_, i) => (
           <button
             key={i}
+            type="button"
             onClick={() => setCurrent(i)}
             className={`carousel-dot${i === current ? ' carousel-dot-active' : ''}`}
             aria-label={`Go to image ${i + 1}`}
@@ -159,9 +198,11 @@ function ImageCarousel({
 function ProjectCard({
   project,
   index,
+  onImageClick,
 }: {
   project: (typeof projects)[0];
   index: number;
+  onImageClick: (images: LightboxImage[], startIndex: number) => void;
 }) {
   const ref = useRef(null);
   const [hovered, setHovered] = useState(false);
@@ -248,9 +289,63 @@ function ProjectCard({
                   },
                 ]}
                 title={project.title}
+                onImageClick={(slideIdx) =>
+                  onImageClick(
+                    [
+                      {
+                        src: project.image,
+                        width: project.imageWidth,
+                        height: project.imageHeight,
+                        alt: `${project.title} — 1`,
+                      },
+                      {
+                        src: project.extraImage as string,
+                        width: 'extraImageWidth' in project && project.extraImageWidth ? project.extraImageWidth : 435,
+                        height: 'extraImageHeight' in project && project.extraImageHeight ? project.extraImageHeight : 440,
+                        alt: `${project.title} — 2`,
+                      },
+                    ],
+                    slideIdx
+                  )
+                }
               />
             ) : (
-              <div className="project-card-image-container">
+              <div
+                className="project-card-image-container"
+                onClick={() =>
+                  onImageClick(
+                    [
+                      {
+                        src: project.image,
+                        width: project.imageWidth,
+                        height: project.imageHeight,
+                        alt: project.title,
+                      },
+                    ],
+                    0
+                  )
+                }
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${project.title} image in full size`}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onImageClick(
+                      [
+                        {
+                          src: project.image,
+                          width: project.imageWidth,
+                          height: project.imageHeight,
+                          alt: project.title,
+                        },
+                      ],
+                      0
+                    );
+                  }
+                }}
+                style={{ cursor: 'zoom-in' }}
+              >
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -280,8 +375,38 @@ function ProjectCard({
 
 export default function Works() {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [lightbox, setLightbox] = useState<{
+    images: LightboxImage[];
+    index: number;
+  } | null>(null);
   const headingRef = useRef(null);
   const headingInView = useInView(headingRef, { once: true, margin: '-80px' });
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightbox(null);
+      } else if (e.key === 'ArrowLeft' && lightbox.images.length > 1) {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length } : null
+        );
+      } else if (e.key === 'ArrowRight' && lightbox.images.length > 1) {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
+        );
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightbox]);
 
   const filtered =
     activeFilter === 'All'
@@ -291,6 +416,7 @@ export default function Works() {
   return (
     <section
       id="works"
+      className="works-section"
       style={{
         padding: '110px 0',
         position: 'relative',
@@ -303,12 +429,14 @@ export default function Works() {
           initial={{ opacity: 0, y: 28 }}
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.65 }}
+          className="works-heading"
           style={{ marginBottom: 52 }}
         >
           <div className="section-label" style={{ marginBottom: 18 }}>
             Our Work
           </div>
           <div
+            className="works-heading-row"
             style={{
               display: 'flex',
               justifyContent: 'space-between',
@@ -424,7 +552,11 @@ export default function Works() {
                 }}
                 className="project-card-wrapper"
               >
-                <ProjectCard project={project} index={i} />
+                <ProjectCard
+                  project={project}
+                  index={i}
+                  onImageClick={(images, index) => setLightbox({ images, index })}
+                />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -471,10 +603,116 @@ export default function Works() {
               fontWeight: 600,
             }}
           >
-            Have a project in mind? â†’
+            Have a project in mind?
           </a>
         </motion.div>
       </div>
+
+      {/* Image Lightbox Popup */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setLightbox(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image preview"
+            className="works-lightbox-backdrop"
+          >
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Close image preview"
+              className="works-lightbox-close"
+            >
+              <X size={22} />
+            </button>
+
+            <motion.div
+              key={lightbox.images[lightbox.index].src}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="works-lightbox-content"
+            >
+              <Image
+                src={lightbox.images[lightbox.index].src}
+                alt={lightbox.images[lightbox.index].alt}
+                width={lightbox.images[lightbox.index].width}
+                height={lightbox.images[lightbox.index].height}
+                sizes="95vw"
+                priority
+                className="works-lightbox-img"
+              />
+            </motion.div>
+
+            {lightbox.images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightbox((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                          }
+                        : null
+                    );
+                  }}
+                  aria-label="Previous image"
+                  className="works-lightbox-nav works-lightbox-prev"
+                >
+                  <ChevronLeft size={24} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightbox((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index: (prev.index + 1) % prev.images.length,
+                          }
+                        : null
+                    );
+                  }}
+                  aria-label="Next image"
+                  className="works-lightbox-nav works-lightbox-next"
+                >
+                  <ChevronRight size={24} />
+                </button>
+
+                <div
+                  className="works-lightbox-dots"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {lightbox.images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() =>
+                        setLightbox((prev) => (prev ? { ...prev, index: idx } : null))
+                      }
+                      aria-label={`View image ${idx + 1}`}
+                      className={`works-lightbox-dot${
+                        idx === lightbox.index ? ' works-lightbox-dot-active' : ''
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <style>{`
         .project-card-inner {
@@ -691,7 +929,7 @@ export default function Works() {
 
         .carousel-img {
           width: auto !important;
-          height: 100% !important;
+          height: auto !important;
           max-width: 100%;
           max-height: 320px;
           object-fit: contain;
@@ -850,7 +1088,141 @@ export default function Works() {
         }
 
         @media (max-width: 640px) {
+          .works-section { padding: 72px 0 !important; }
           .works-inner { padding: 0 20px !important; }
+          .works-heading { margin-bottom: 24px !important; }
+          .works-heading-row { gap: 14px !important; }
+        }
+
+        .works-lightbox-backdrop {
+          position: fixed;
+          inset: 0;
+          z-index: 1200;
+          background: rgba(6, 10, 20, 0.88);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 24px;
+        }
+
+        .works-lightbox-close {
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          z-index: 1210;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          background: rgba(17, 24, 39, 0.72);
+          color: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .works-lightbox-close:hover {
+          background: var(--blue-accent);
+          transform: scale(1.06);
+        }
+
+        .works-lightbox-content {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          max-width: 92vw;
+          max-height: 86vh;
+        }
+
+        .works-lightbox-img {
+          width: auto !important;
+          height: auto !important;
+          max-width: 92vw;
+          max-height: 86vh;
+          object-fit: contain;
+          border-radius: 14px;
+          box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+        }
+
+        .works-lightbox-nav {
+          position: fixed;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 1210;
+          width: 46px;
+          height: 46px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          background: rgba(17, 24, 39, 0.72);
+          color: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .works-lightbox-nav:hover {
+          background: var(--blue-accent);
+          transform: translateY(-50%) scale(1.06);
+        }
+
+        .works-lightbox-prev { left: 20px; }
+        .works-lightbox-next { right: 20px; }
+
+        .works-lightbox-dots {
+          position: fixed;
+          bottom: 24px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 1210;
+          display: flex;
+          gap: 8px;
+          padding: 8px 14px;
+          border-radius: 999px;
+          background: rgba(17, 24, 39, 0.65);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .works-lightbox-dot {
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          border: none;
+          padding: 0;
+          background: rgba(255, 255, 255, 0.35);
+          cursor: pointer;
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .works-lightbox-dot-active {
+          background: #ffffff;
+          transform: scale(1.25);
+        }
+
+        @media (max-width: 768px) {
+          .works-lightbox-backdrop { padding: 12px; }
+          .works-lightbox-close {
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+          }
+          .works-lightbox-nav {
+            width: 38px;
+            height: 38px;
+          }
+          .works-lightbox-prev { left: 10px; }
+          .works-lightbox-next { right: 10px; }
+          .works-lightbox-img {
+            max-width: 94vw;
+            max-height: 80vh;
+          }
         }
       `}</style>
     </section>

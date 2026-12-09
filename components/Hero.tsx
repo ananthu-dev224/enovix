@@ -323,7 +323,6 @@ export default function Hero() {
                       className="mob-slide__img"
                     />
                     <div className="mob-slide__text">
-                      <h2 className="mob-slide__title">{slide.title}</h2>
                       <p className="mob-slide__desc">{slide.desc}</p>
                     </div>
                   </>
@@ -743,16 +742,6 @@ export default function Hero() {
             z-index: 2;
           }
 
-          .mob-slide__title {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 1.85rem;
-            line-height: 1.12;
-            letter-spacing: -0.01em;
-            color: #111827;
-            margin: 0 0 8px;
-          }
-
           .mob-slide__desc {
             font-family: 'Poppins', sans-serif;
             font-weight: 400;
@@ -768,12 +757,8 @@ export default function Hero() {
             to   { opacity: 1; transform: translateY(0); }
           }
 
-          .mob-slide.is-active .mob-slide__title {
-            animation: mobTextReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-          }
-
           .mob-slide.is-active .mob-slide__desc {
-            animation: mobTextReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+            animation: mobTextReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
           }
 
           /* Arrow buttons — vertically centred over the image */
