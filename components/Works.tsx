@@ -11,9 +11,22 @@ const categories = ['All', 'Web', 'Desktop', 'Android', 'iOS'];
 const projects = [
   {
     id: 1,
+    title: 'Find Job Vacancy',
+    category: 'Web',
+    tags: ['Job Search', 'Direct Apply', 'Resume Upload', 'Employment Portal'],
+    description:
+      'An employment portal built to make discovering and applying for jobs effortless. Job seekers can search verified full-time, contract, and remote openings by title, location, or category and apply directly with a PDF resume — with no account sign-up required.',
+    year: '2026',
+    image: '/findjobvacancy.png',
+    imageWidth: 1896,
+    imageHeight: 961,
+    link: '',
+  },
+  {
+    id: 2,
     title: 'Vivekanandayogakendram',
     category: 'Web',
-    tags: ['Online Programs', 'E-Commerce', 'Workshops', 'Yoga', 'Wix Studio'],
+    tags: ['Online Programs', 'E-Commerce', 'Workshops', 'Yoga'],
     description:
       'A full-featured yoga website for Vivekananda Yoga Kendram offering online program sales, an e-commerce store, workshop registrations, and a rich content experience for yoga practitioners and seekers.',
     year: '2026',
@@ -23,7 +36,7 @@ const projects = [
     link: 'https://www.vivekanandayogakendram.in/',
   },
   {
-    id: 2,
+    id: 3,
     title: 'AMMAS',
     category: 'Web',
     tags: ['Product Website', 'Food & Spices', 'Kitchen Essentials', 'Brand Showcase'],
@@ -39,10 +52,10 @@ const projects = [
     link: '',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Medrec-Q Dictate',
     category: 'Android',
-    tags: ['Flutter', 'Hive', 'API Integration', 'Playstore'],
+    tags: ['Medical Dictation', 'Voice Recording', 'Priority Tagging', 'Play Store'],
     description:
       'A voice dictation application designed for the medical field, enabling users to record, send, and manage dictations efficiently. Features include dictation listing, resend and override options, priority tagging, comments, and customizable profile and settings management.',
     year: '2026',
@@ -52,10 +65,10 @@ const projects = [
     link: 'https://play.google.com/store/apps/details?id=app.medrec_q.dictate',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Medrec-Q Dictate iOS',
     category: 'iOS',
-    tags: ['Flutter', 'Hive', 'API Integration', 'Appstore'],
+    tags: ['Medical Dictation', 'Voice Recording', 'Priority Tagging', 'App Store'],
     description:
       'A voice dictation application designed for the medical field, enabling users to record, send, and manage dictations efficiently. Features include dictation listing, resend and override options, priority tagging, comments, and customizable profile and settings management.',
     year: '2026',
@@ -65,12 +78,12 @@ const projects = [
     link: 'https://apps.apple.com/us/app/medrec-q-dictate/id6759154532',
   },
   {
-    id: 5,
+    id: 6,
     title: 'Medrec-Q Desktop Dictation',
     category: 'Desktop',
-    tags: ['Electron.js', 'Floating Recorder', 'Medical Dictation', 'Cross-Platform'],
+    tags: ['Floating Recorder', 'Medical Dictation', 'Always-on-Top', 'Cross-Platform'],
     description:
-      'A cross-platform desktop dictation app built with Electron.js for medical professionals. The app features a floating always-on-top recorder that works seamlessly over other applications.',
+      'A cross-platform desktop dictation application for medical professionals. Features a floating always-on-top recorder that works seamlessly over clinical and office applications.',
     year: '2026',
     image: '/desktop-app-2.png',
     imageWidth: 1536,
@@ -78,7 +91,7 @@ const projects = [
     link: '',
   },
   {
-    id: 6,
+    id: 7,
     title: 'Medrec-Q Mini',
     category: 'Desktop',
     tags: ['AI Reporting', 'Realtime AI', 'Vision OCR', 'Structured Reports', 'Floating Desktop App'],
@@ -94,12 +107,12 @@ const projects = [
     link: '',
   },
   {
-    id: 7,
+    id: 8,
     title: 'DMS',
     category: 'Web',
-    tags: ['React.js', 'Node.js', 'AssemblyAI', 'Footpedal Support', 'Role-Based Access'],
+    tags: ['AI Transcription', 'Footpedal Support', 'Role-Based Access', 'Report Review'],
     description:
-      'A web-based dictation platform with role-based access, AssemblyAI transcription, integrated footpedal support, rich text editing, report review, and seamless submission. A refinement layer uses saved user profiles so transcriptions are tailored and improved from each userâ€™s data.',
+      'A web-based dictation platform with role-based access, AI-powered transcription, integrated footpedal support, rich text editing, report review, and seamless submission. An intelligent refinement layer uses saved user profiles so transcriptions are tailored and improved from each user’s data.',
     year: '2026',
     image: '/dms.png',
     imageWidth: 1883,
